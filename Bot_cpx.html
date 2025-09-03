@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اربح المال من الاستبيانات</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .features {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            justify-content: flex-end;
+        }
+
+        .feature:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-icon {
+            width: 25px;
+            height: 25px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .info-text {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.4;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .telegram-user {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-right: 4px solid #2196F3;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #1976D2;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+
+        .start-btn:focus {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">💰</div>
+        <h1>اربح المال من الاستبيانات</h1>
+        <p class="subtitle">احصل على مكافآت نقدية مقابل إكمال الاستبيانات البسيطة</p>
+        
+        <div id="userInfo" class="telegram-user" style="display: none;">
+            <div class="user-name" id="userName"></div>
+            <div style="font-size: 12px; color: #666;">مرحباً بك في منصة الاستبيانات</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">$2-5</div>
+                <div class="stat-label">لكل استبيان</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">استبيانات يومياً</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">متاح دائماً</div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-text">استبيانات سهلة وسريعة</div>
+                <div class="feature-icon">✓</div>
+            </div>
+            <div class="feature">
+                <div class="feature-text">دفع فوري عند الإكمال</div>
+                <div class="feature-icon">💳</div>
+            </div>
+            <div class="feature">
+                <div class="feature-text">متاح في جميع أنحاء العالم</div>
+                <div class="feature-icon">🌍</div>
+            </div>
+            <div class="feature">
+                <div class="feature-text">واجهة سهلة الاستخدام</div>
+                <div class="feature-icon">📱</div>
+            </div>
+        </div>
+
+        <button class="start-btn" onclick="openCPXResearch()">
+            🚀 ابدأ كسب المال الآن
+        </button>
+
+        <p class="info-text">
+            انقر على الزر أعلاه للانتقال إلى منصة CPX Research وبدء حل الاستبيانات المدفوعة
+        </p>
+    </div>
+
+    <script>
+        // تهيئة Telegram Web App
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+
+        // عرض معلومات المستخدم إذا كانت متوفرة
+        if (tg.initDataUnsafe.user) {
+            const user = tg.initDataUnsafe.user;
+            document.getElementById('userInfo').style.display = 'block';
+            document.getElementById('userName').textContent = 
+                user.first_name + (user.last_name ? ' ' + user.last_name : '');
+        }
+
+        // دالة فتح رابط CPX Research
+        function openCPXResearch() {
+            // ضع هنا رابط الإحالة الخاص بك من CPX Research
+            const cpxLink = "https://www.cpxresearch.com/index.php?app_id=YOUR_APP_ID&external_id=YOUR_REF_ID";
+            
+            // محاولة فتح الرابط
+            if (tg.openLink) {
+                tg.openLink(cpxLink);
+            } else {
+                window.open(cpxLink, '_blank');
+            }
+            
+            // إرسال إشعار للمستخدم
+            if (tg.showAlert) {
+                tg.showAlert("تم فتح منصة الاستبيانات في نافذة جديدة");
+            }
+        }
+
+        // تخصيص ألوان التطبيق حسب ثيم التليجرام
+        if (tg.colorScheme === 'dark') {
+            document.body.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2d3748 100%)';
+        }
+
+        // إضافة زر رئيسي في التليجرام
+        tg.MainButton.text = "ابدأ كسب المال 💰";
+        tg.MainButton.show();
+        tg.MainButton.onClick(openCPXResearch);
+    </script>
+</body>
+</html>
